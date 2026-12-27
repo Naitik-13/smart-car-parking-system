@@ -4,6 +4,8 @@ int main()
 {
     int choice;
 
+    int parking[5] = {0};
+
     do
     {
         printf("\n===== SMART CAR PARKING =====\n");
@@ -18,8 +20,29 @@ int main()
         switch(choice)
         {
             case 1:
-                printf("Parking a car...\n");
-                break;
+{
+    int found = 0;
+
+    for(int i = 0; i < 5; i++)
+    {
+        if(parking[i] == 0)
+        {
+            parking[i] = 1;
+
+            printf("Car parked at slot %d\n", i + 1);
+
+            found = 1;
+            break;
+        }
+    }
+
+    if(found == 0)
+    {
+        printf("Parking is full!\n");
+    }
+
+    break;
+}
 
             case 2:
                 printf("Removing a car...\n");
